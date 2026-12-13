@@ -8,16 +8,17 @@
     "start": "astro dev",
     "build": "astro build && node scripts/fix-routes.mjs",
     "preview": "astro preview",
-    "resume:pdf": "npx puppeteer browsers install chrome && node scripts/generate-pdf.cjs",
+    "resume:pdf": "node scripts/generate-pdf.cjs",
     "astro": "astro",
-    "deploy:staging": "npm run build && rsync -avz --delete dist/ root@192.168.100.50:/var/www/adamsneed.com/",
-    "deploy:prod": "npm run build && CLOUDFLARE_ACCOUNT_ID=1fcc7d83253bff4d6809cc7e5864328b npx wrangler pages deploy dist --project-name adamsneed --commit-dirty=true"
+    "deploy:prod": "test \"$(git branch --show-current)\" = main && test -z \"$(git status --porcelain)\" && npm test && npm run build && CLOUDFLARE_ACCOUNT_ID=1fcc7d83253bff4d6809cc7e5864328b wrangler pages deploy dist --project-name adamsneed --branch main",
+    "test": "node scripts/test-api.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/sitemap": "^3.6.0",
     "@astrojs/tailwind": "^6.0.0",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource/barlow-condensed": "5.3.1",
     "@fontsource/inter": "^5.0.21",
     "astro": "^5.2.0"
   },

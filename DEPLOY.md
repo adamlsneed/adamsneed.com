@@ -1,48 +1,10 @@
-# Deploying AdamSneed.com
+# Release AdamSneed.com
 
-Repo: `~/dev/adamsneed.com`
-Build output: `dist/`
+Production: Cloudflare Pages project `adamsneed` serving `adamsneed.com`, `www.adamsneed.com` and `adamsneed.pages.dev`. DNS and mail are independent. Do not change MX, SPF, DKIM, autodiscover or other DNS records for a release.
 
-## Staging (internal nginx)
-Target: `dev.adamsneed.com` → `192.168.100.50`
+1. Confirm clean ownership and fetch the current revision from GitHub. Use Node 22.22.x. `npm ci`, `npm test`, `npm run build`. Check the ten pages, 404, résumé, accessibility, assistant and game. Never serve dist directly to the public: it includes private Worker code. For a local check without real bindings, run the project's Wrangler binary from a separate, empty directory with `pages dev /absolute/path/to/dist --ip 127.0.0.1 --compatibility-date 2024-12-01`. Never enable remote bindings in isolated tests.
+2. Authenticate with `npx wrangler login` locally if needed. Verify the correct account, project and production branch via `npx wrangler pages project list`. Record the active production deployment identifier before uploading anything (`npx wrangler pages deployment list --project-name adamsneed --environment production --json`). Check for a Git-triggered deployment before uploading a second time.
+3. From the exact tested commit, use `npx wrangler pages deploy dist --project-name adamsneed --branch fieldwork-preview` after confirming that branch is not production. Verify the unique URL, all pages, 404, share.jpg, PDF, bindings and trailing-slash API behavior. An empty JSON object should return 400 JSON on each POST endpoint, never HTML. A missing AI binding returns 503; slash commands should still work. Do not send real visitor data or run production database migrations.
+4. After preview checks and review, release from an up-to-date main branch. Confirm the production branch in Pages first. `npm run deploy:prod` builds and uploads. Check the returned deployment, both domains, TLS, asset hashes, live chat and routes before claiming success. For rollback use the previously recorded successful production release in the same Pages project (Deployments → Rollback). Verify all hosts again.
 
-```bash
-cd ~/dev/adamsneed.com
-npm run deploy:staging
-```
-
-What it does:
-- `npm run build`
-- `rsync -avz --delete dist/ root@192.168.100.50:/var/www/adamsneed.com/`
-
-## Production (Cloudflare Pages)
-Target: `adamsneed.com` + `www`
-
-```bash
-cd ~/dev/adamsneed.com
-# one-time (or if auth expires): npx wrangler login
-npm run deploy:prod
-```
-
-What it does:
-- `npm run build`
-- Runs `npx wrangler pages deploy dist --project-name adamsneed --commit-dirty=true`
-- Auth: Wrangler OAuth (`wrangler login`) preferred. Optional: set `CLOUDFLARE_API_TOKEN` in the environment.
-- Homepage chat uses Workers AI with a failover chain:
-  `@cf/meta/llama-3.1-8b-instruct-fast` → `@cf/zai-org/glm-4.7-flash` → `@cf/meta/llama-3.2-3b-instruct`.
-  Optional Pages env `CHAT_MODELS` (comma-separated) overrides the chain without a code change.
-
-Cloudflare:
-- Project: `adamsneed`
-- Account ID: `1fcc7d83253bff4d6809cc7e5864328b`
-- Zone ID: `f5d90d01c671f50a169e15e73aaadcb7`
-- Pages host: `adamsneed.pages.dev`
-
-⚠️ `adamsneed.com` has Office 365 mail — do NOT touch MX/SPF/DKIM/autodiscover.
-
-## Resume PDF
-```bash
-cd ~/dev/adamsneed.com
-npm run resume:pdf
-```
-Output: `public/resume/adam-sneed-resume.pdf`
+Legacy nginx is not the preview target. Its former mirror command could delete unrelated files and expose the Worker bundle on a static server; use Pages previews instead. Do not repoint or remove old hostnames without verifying ownership.

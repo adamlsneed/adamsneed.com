@@ -2,14 +2,14 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 const path = require('path');
 
-const TEAL = '#14b8a6';
+const TEAL = '#a5381c';
 const DARK_BLUE = '#1a2744';
 const BODY = '#2d3748';
-const LIGHT = '#718096';
+const LIGHT = '#475366';
 
 const html = `<!DOCTYPE html>
-<html><head><style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+<html lang="en"><head><title>Adam Lacroix Sneed | Résumé</title><style>
+  ${[400,500,600,700].map(w => `@font-face{font-family:Inter;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff2`)).toString('base64')}) format('woff2')}`).join('\n')}
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -47,7 +47,7 @@ const html = `<!DOCTYPE html>
     font-weight: 700;
     color: ${TEAL};
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.035em;
     margin-top: 16px;
     margin-bottom: 8px;
     padding-bottom: 4px;
@@ -197,6 +197,11 @@ const html = `<!DOCTYPE html>
   }
   .early strong { color: ${BODY}; }
   .contact { flex-wrap: wrap; }
+.award {background:#fff5e9;border-color:#fdc7a0}
+  h2 {font-size:9pt;break-after:avoid}
+  .skill,.role-chip{border-radius:2px}
+  li{font-size:9.75pt} .company{margin-bottom:17px}.edu-grid{row-gap:16px}
+  .name{letter-spacing:-1px}
 </style></head><body>
 
 <div class="header">
@@ -282,6 +287,15 @@ const html = `<!DOCTYPE html>
 </div>
 
 
+<div class="company" style="break-before:page">
+  <h2>AI Systems Engineering</h2>
+  <ul>
+    <li>Build and operate a system of five or more specialized agents across security monitoring, business intelligence, home automation and infrastructure management.</li>
+    <li>Define permission boundaries, isolate credentials and require human approval for high-risk actions. Validate structured outputs and limit retries before passing a task to another agent.</li>
+    <li>Coordinate sessions with webhooks and state machines. Built pipelines for monitoring competitors, analyzing changes and delivering reports.</li>
+  </ul>
+</div>
+<h2>Operations Leadership</h2>
 <div class="company">
   <div class="company-header">
     <span class="company-name">GCS Technologies</span>
@@ -323,7 +337,8 @@ const html = `<!DOCTYPE html>
 </body></html>`;
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+  const browser = await puppeteer.launch({headless:true, ...(fs.existsSync('/Applications/Google Chrome.app')?{channel:'chrome'}:{})});
+  try {
   const page = await browser.newPage();
   await page.setContent(html, { waitUntil: 'networkidle0' });
   const outDir = path.join(__dirname, '..', 'public', 'resume');
@@ -335,6 +350,7 @@ const html = `<!DOCTYPE html>
     margin: { top: '0.45in', right: '0.55in', bottom: '0.45in', left: '0.55in' },
     printBackground: true
   });
-  await browser.close();
   console.log('PDF generated: ' + fs.statSync(outPath).size + ' bytes');
+  } finally { await browser.close(); }
+
 })();

@@ -6,19 +6,20 @@ import MainLayout from '../layouts/MainLayout.astro';
   title="Tetris"
   description="A classic Tetris game built with vanilla JavaScript and Canvas."
 >
-  <section class="mx-auto max-w-6xl space-y-8 px-6 pb-16 pt-32">
+  <section class="play wrap space-y-8 pb-16">
+    <a class="kicker hot" href="/arcade/">← Arcade</a>
     <div class="max-w-4xl space-y-3">
-      <h1 class="section-title">Tetris</h1>
+      <h1 class="display big">Tetris<span class="hot">.</span></h1>
       <p class="text-textMuted text-sm">
         Arrow keys to move and rotate · Down for soft drop · Space to hard drop · C to hold
       </p>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-[1fr,280px]">
+    <div class="machine">
       <div class="space-y-4">
         <div class="card flex items-center justify-center p-4">
-          <div class="relative">
-            <canvas id="tetris-canvas" width="360" height="720" class="rounded-lg tetris-playfield"></canvas>
+          <div class="relative board">
+            <canvas role="img" aria-label="Game board" id="tetris-canvas" width="360" height="720" class="rounded-lg tetris-playfield"></canvas>
             <div id="tspin-banner" class="tspin-banner" aria-live="polite">T-SPIN!</div>
           </div>
         </div>
@@ -73,7 +74,7 @@ import MainLayout from '../layouts/MainLayout.astro';
           <p id="mode-desc" class="text-[10px] text-textMuted mt-1">Clean board, pure skill.</p>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 control-deck">
           <button id="start-btn" class="btn-primary" type="button">Start</button>
           <button id="pause-btn" class="btn-secondary" type="button">Pause</button>
           <button id="mute-btn" class="btn-secondary text-sm" type="button">Sound</button>
@@ -1019,8 +1020,9 @@ import MainLayout from '../layouts/MainLayout.astro';
 
     document.addEventListener('keydown', (e) => {
       const controls = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'c', 'C'];
-      if (controls.includes(e.key)) e.preventDefault();
-      if (!canControl()) return;
+      if (!canControl() || !controls.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === ' ' && e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible')) return;
+      e.preventDefault();
       ensureAudio();
 
       switch (e.key) {
@@ -1104,7 +1106,24 @@ import MainLayout from '../layouts/MainLayout.astro';
     ctx.fillText('Press Start to play', canvas.width / 2, canvas.height / 2);
   </script>
   <style>
-    .tetris-playfield {
+    .play {max-width:790px;padding-top:36px}
+    .machine {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);align-items:start;gap:22px}
+    .machine > *, .board {min-width:0}
+    .machine .card{background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:8px}
+    .machine .text-textMuted,.machine .metric-label,.play p.text-textMuted{color:var(--muted)}
+    .machine .btn-primary{background:var(--hot);color:var(--bg)}
+    .machine button{min-height:42px;padding-inline:12px}
+    .machine .mode-btn.active{border-color:var(--hot);background:#462a30}
+    .machine .panel-canvas{max-width:100%;height:auto!important}
+    .board{width:min(100%,360px,34svh);min-width:min(100%,155px)}
+    @media(max-width:700px){
+      .play{max-width:440px;padding-top:20px}.play>div{margin-top:16px}
+      .machine{display:flex;flex-direction:column;gap:14px}.machine>*{width:100%}
+      .machine .card{padding:10px}.machine aside{display:flex;flex-direction:column}
+      .machine aside .control-deck{order:-1;margin:0}.play>div:first-of-type p{display:none}.play .big{font-size:36px}.play>div{margin-top:10px}.board{max-width:calc(50svh - 165px)}.machine aside>div:first-child{margin-top:12px}
+      .machine button{padding-inline:8px}.board{width:min(100%,28svh)}
+    }
+    .tetris-playfield {display:block;width:100%;height:auto;
       background: #0a0f1a;
       border: 2px solid #2b3850;
       touch-action: none;

@@ -4,14 +4,14 @@ import type { APIRoute } from 'astro';
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    const { event_type, event_data, page, session_id } = await request.json() as {
+    const { event_type, event_data, page, session_id } = (await request.json().catch(() => null) ?? {}) as {
       event_type: string;
       event_data?: string;
       page?: string;
       session_id?: string;
     };
 
-    if (!event_type) {
+    if (typeof event_type !== 'string' || !event_type.trim() || event_type.length > 64 || [event_data, page, session_id].some(x => x != null && (typeof x !== 'string' || x.length > 1000))) {
       return new Response(JSON.stringify({ error: 'event_type required' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
@@ -22,8 +22,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const db = runtime?.env?.DB;
 
     if (!db) {
-      // No D1 binding (local dev) — just acknowledge
-      return new Response(JSON.stringify({ ok: true }), {
+      // No D1 binding locally. Don't claim the event was recorded.
+      return new Response(JSON.stringify({ ok: true, recorded: false }), {
         headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -45,8 +45,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    console.error('Event API error:', err);
-    return new Response(JSON.stringify({ ok: true }), {
+    console.error('Event API error');
+    return new Response(JSON.stringify({ ok: false }), {
+      status: 503,
       headers: { 'Content-Type': 'application/json' },
     });
   }

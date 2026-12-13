@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://adamsneed.com',
   trailingSlash: 'always',
   adapter: cloudflare({
+    imageService: 'compile',
     platformProxy: { enabled: false }
   }),
   integrations: [

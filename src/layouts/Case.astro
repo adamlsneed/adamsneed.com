@@ -1,0 +1,56 @@
+---
+import MainLayout from './MainLayout.astro';
+import Plate from '../components/Plate.astro';
+import { projects } from '../data/projects';
+const i = Astro.props.index as number;
+const p = projects[i],
+  next = projects[(i + 1) % projects.length];
+---
+
+<MainLayout title={p.title} description={p.brief} ogType="article">
+  <article class="wrap" style={`--hot:${p.color}`}>
+    <header class="intro">
+      <a class="kicker hot" href="/work/">
+        ← Work &nbsp; / &nbsp; 0{i + 1} &nbsp; / &nbsp; {p.label}
+      </a>
+      <h1>
+        {p.title}
+        <span class="hot">.</span>
+      </h1>
+      <p class="lede">{p.lead}</p>
+    </header>
+    <div class="pair">
+      <aside>
+        <Plate {...p} />
+        <div class="tag">{p.note}</div>
+        <div class="display hot">{p.stat}</div>
+        <p>{p.unit}</p>
+      </aside>
+      <div class="reading">
+        {p.sections.map(([title, ...paragraphs]) => (
+          <Fragment>
+            <h2>{title}</h2>
+            {paragraphs.map((t) => (
+              <p>{t}</p>
+            ))}
+          </Fragment>
+        ))}
+        <a class="action secondary" href={`/work/${next.slug}/`}>
+          Next: {next.title} →
+        </a>
+      </div>
+    </div>
+  </article>
+</MainLayout>
+<style>
+  aside .display {
+    font-size: clamp(45px, 4.4vw, 74px);
+    margin: 18px 0 14px;
+  }
+  aside .tag {
+    margin-top: 32px;
+  }
+  .action {
+    margin-top: 16px;
+  }
+</style>

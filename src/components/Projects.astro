@@ -1,0 +1,76 @@
+---
+import { projects } from '../data/projects';
+import Plate from './Plate.astro';
+---
+
+<div class="projects">
+  {projects.map((p, i) => (
+    <a href={`/work/${p.slug}/`} style={`--ink:${p.color}`}>
+      <div class="visual">
+        <Plate {...p} />
+      </div>
+      <div class="kicker">
+        0{i + 1} / {p.label}
+      </div>
+      <h3>
+        {p.title} <span aria-hidden="true">↗</span>
+      </h3>
+      <p>{p.brief}</p>
+    </a>
+  ))}
+</div>
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 32px);
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+  .visual {
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  .visual :global(svg) {
+    transition: transform 0.5s;
+  }
+  a:hover .visual :global(svg) {
+    transform: scale(1.07);
+  }
+  a:hover .visual {
+    border-color: var(--ink);
+  }
+  .kicker {
+    color: var(--ink);
+    margin: 24px 0 10px;
+    font-size: 11px;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(21px, 2vw, 30px);
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+  span {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  p {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  @media (max-width: 800px) {
+    .projects {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    h3 {
+      font-size: 26px;
+    }
+  }
+</style>
