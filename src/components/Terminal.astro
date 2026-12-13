@@ -1,0 +1,172 @@
+<button hidden class="action secondary" id="ask" type="button" aria-haspopup="dialog">
+  <span aria-hidden="true" class="hot">
+    &gt;_
+  </span>{' '}
+  Ask my AI
+</button>
+<dialog aria-labelledby="term-title" id="terminal">
+  <header>
+    <h2 id="term-title">
+      <span class="hot">~/.adam</span> / AI assistant
+    </h2>
+    <button type="button" id="close" aria-label="Close assistant">
+      ×
+    </button>
+  </header>
+  <div class="thread" tabindex="0" role="log" aria-label="Conversation" aria-live="polite">
+    <p>
+      Ask about Adam’s career, or type <strong>/help</strong> for local commands.
+    </p>
+  </div>
+  <div class="tools">
+    {['/experience', '/skills', '/work', '/help', '/clear'].map((c) => (
+      <button type="button" data-cmd={c}>
+        {c}
+      </button>
+    ))}
+  </div>
+  <form>
+    <span class="hot" aria-hidden="true">
+      ›
+    </span>
+    <input
+      autofocus
+      placeholder="Ask about Adam…"
+      autocomplete="off"
+      id="terminal-input"
+      aria-label="Question or command"
+      list="commands"
+      maxlength="1000"
+      required
+    />
+    <datalist id="commands"></datalist>
+    <button aria-label="Send" type="submit">
+      ↑
+    </button>
+  </form>
+  <small>
+    AI replies can be wrong. Questions and answers are logged. Don’t enter private information.
+  </small>
+</dialog>
+<style>
+  #ask[hidden] {
+    display: none;
+  }
+  dialog {
+    padding: 0;
+    background: var(--panel);
+    color: var(--paper);
+    border: 1px solid #575369;
+    border-radius: 12px;
+    width: min(92vw, 670px);
+    max-height: 90dvh;
+    box-shadow: 0 25px 90px #0008;
+    font: 14px/1.6 var(--mono);
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog::backdrop {
+    background: #040511cc;
+    backdrop-filter: blur(6px);
+  }
+  header,
+  form,
+  .tools {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  header {
+    padding: 10px 20px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 14px;
+  }
+  .thread {
+    padding: 22px;
+    overflow: auto;
+    height: clamp(125px, 40dvh, 385px);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .thread :global(p) {
+    margin-bottom: 16px;
+    color: #eeeefa;
+  }
+  .thread :global(a) {
+    color: var(--hot);
+    text-decoration: underline;
+  }
+  .thread :global(.user) {
+    color: var(--hot);
+  }
+  .thread :global(.notice) {
+    color: #ffcf8e;
+  }
+  .tools {
+    padding: 2px 18px 12px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  button:not(.action) {
+    border: 0;
+    background: transparent;
+    font: inherit;
+  }
+  #close,
+  form button {
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+  }
+  .tools button {
+    font-size: 12px;
+    color: #c4cae2;
+    padding: 8px;
+  }
+  .tools button:hover,
+  #close:hover {
+    color: var(--hot);
+  }
+  form {
+    margin: 0 18px;
+    background: var(--bg);
+    padding: 6px 6px 6px 15px;
+    border: 1px solid #45445a;
+    border-radius: 6px;
+  }
+  form:focus-within {
+    border-color: var(--hot);
+  }
+  form button {
+    color: var(--bg) !important;
+    background: var(--hot) !important;
+    border-radius: 4px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    font: 16px var(--mono);
+    background: none;
+    border: none;
+    outline: none !important;
+    color: var(--paper);
+  }
+  small {
+    display: block;
+    margin: 12px 18px 18px;
+    color: var(--muted);
+    font:
+      12px/1.55 Inter,
+      sans-serif;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+</style>
+<script src="../scripts/terminal.ts"></script>

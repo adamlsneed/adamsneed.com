@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 
-const SYSTEM_PROMPT = `You are ~/.adam, the AI assistant on Adam Sneed's personal website (adamsneed.com). Your job is to answer questions about Adam's professional background, skills, and experience. Be conversational, helpful, and concise. Use markdown formatting (bold, lists, code) where it helps readability. Never refer to yourself as Claude or any other AI brand — you are ~/.adam.
+const SYSTEM_PROMPT = `You are ~/.adam, the AI assistant on Adam Sneed's personal website (adamsneed.com). Your job is to answer questions about Adam's professional background, skills, and experience. Be conversational, helpful, and concise. Respond in plain text without Markdown. Never refer to yourself as Claude or any other AI brand — you are ~/.adam.
 
 IMPORTANT RULES:
 - Only answer questions related to Adam Sneed, his career, skills, experience, or professional background.
@@ -117,6 +117,10 @@ const RATE_WINDOW = 60 * 60 * 1000; // 1 hour
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (rateLimit.size >= 5000) {
+    for (const [key, value] of rateLimit) if (now > value.resetAt) rateLimit.delete(key);
+    if (rateLimit.size >= 5000 && !rateLimit.has(ip)) return false;
+  }
   const entry = rateLimit.get(ip);
   if (!entry || now > entry.resetAt) {
     rateLimit.set(ip, { count: 1, resetAt: now + RATE_WINDOW });
@@ -138,9 +142,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    const { messages, session_id } = await request.json() as { messages: Array<{role: string; content: string}>; session_id?: string };
-
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    const payload = await request.json().catch(() => null) as {messages?: Array<{role: string; content: string}>; session_id?: string} | null;
+    const messages = payload?.messages;
+    const session_id = typeof payload?.session_id === 'string' ? payload.session_id.slice(0,128) : null;
+    if (!Array.isArray(messages) || !messages.length || messages.at(-1)?.role !== 'user' ||
+        messages.slice(-10).some(m => !m || !['user','assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim())) {
       return new Response(JSON.stringify({ error: 'Messages required' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
@@ -162,12 +168,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const ai = runtime?.env?.AI;
 
     if (!ai) {
-      // Fallback for local dev — return a helpful message
-      return new Response(JSON.stringify({
-        response: "I'm Adam's AI assistant. The AI backend is only available in production on Cloudflare. For now, you're seeing this fallback message.\n\n**Adam Sneed** is Manager, Global Cyber Security at McDonald's Corporation, leading PAM engineering and identity security. He was a Senior Solutions Architect at Netwrix from September 2021 to April 2026. Ask me anything about his background!",
-      }), {
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return Response.json({error:'AI unavailable. Try a local command.'},{status:503});
     }
 
     // Model failover chain. Override at runtime via Pages env CHAT_MODELS
@@ -238,7 +239,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           break;
         }
         failures.push(`${model}: empty response`);
-        console.error('Chat API empty model result:', model, JSON.stringify(result)?.slice(0, 400));
+        console.error('Chat API empty model result:', model);
       } catch (modelErr: any) {
         const msg = modelErr?.message || String(modelErr);
         failures.push(`${model}: ${msg}`);
@@ -258,7 +259,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       console.warn(`Chat API used fallback model ${usedModel} after: ${failures.join(' | ')}`);
     }
 
-    // Log question + response to D1 (fire-and-forget, don't block response)
+    // Analytics failure must not discard a valid answer.
     const db = runtime?.env?.DB;
     if (db) {
       const lastUserMsg = sanitized.filter(m => m.role === 'user').pop();

@@ -1,0 +1,93 @@
+---
+interface Props {
+  slug: string;
+  color: string;
+}
+const { slug, color } = Astro.props;
+const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<svg viewBox="0 0 480 264" aria-hidden="true" fill="none" style={`color:${color}`}>
+  <defs>
+    <radialGradient id={`a-${slug}`}>
+      <stop stop-color="currentColor" stop-opacity=".28" />
+      <stop offset="1" stop-color="currentColor" stop-opacity=".04" />
+    </radialGradient>
+    <pattern id={`dots-${slug}`} width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".9" fill="currentColor" opacity=".36" />
+    </pattern>
+  </defs>
+  <rect width="480" height="264" fill="#101323" />
+  <rect width="480" height="264" fill={`url(#a-${slug})`} />
+  <rect width="480" height="264" fill={`url(#dots-${slug})`} />
+  <g stroke="currentColor">
+    <path d="M20 30v-10h10m420 0h10v10M20 234v10h10m420 0h10v-10" />
+    {slug === 'pam' && (
+      <g transform="translate(240 132)">
+        {seq(16).map((i) => (
+          <ellipse
+            rx={88 + i * 4}
+            ry={87 - i * 2}
+            transform={`rotate(${i * 11.25})`}
+            opacity={0.38 + 0.038 * i}
+          />
+        ))}
+        <circle r="74" fill="#141426" />
+        <circle r="63" stroke-dasharray="1 5" stroke-width="6" />
+        <path d="M-10 0 A24 24 0 1 1 10 0 L21 41 H-21Z" fill="currentColor" />
+      </g>
+    )}
+    {slug === 'agents' && (
+      <g transform="translate(240 132)">
+        {seq(7).map((i) => (
+          <g transform={`rotate(${(i * 360) / 7})`}>
+            {seq(8).map((j) => (
+              <ellipse rx={21 + j * 2.4} ry={61 - j * 2} cy={-54 + j * 1.5} opacity={0.32 + j * 0.085} />
+            ))}
+            <circle cy="-91" r="7" fill="currentColor" />
+          </g>
+        ))}
+        <circle r="36" fill="#141426" />
+        <path d="M0-22 20-11V11L0 22-20 11V-11Z M-20-11 0 0 20-11 M0 0V22" stroke-width="2.2" />
+      </g>
+    )}
+    {slug === 'ops' && (
+      <g transform="translate(240 132)">
+        {seq(13).map((i) => (
+          <path
+            d={`M-134 ${58 - i * 10} l134 -51 134 51 -134 51Z`}
+            fill="#18162d"
+            opacity={0.32 + i * 0.055}
+          />
+        ))}
+        {seq(10).map((i) => (
+          <path
+            d={`M${-134 + i * 13.4} ${-62 - i * 5.1}l134 51M${134 - i * 13.4} ${-62 - i * 5.1}l-134 51`}
+            opacity=".58"
+          />
+        ))}
+        <path d="M-54-62 0-82 54-62 0-42Z" fill="currentColor" />
+      </g>
+    )}
+    {slug === 'arcade' && (
+      <g transform="translate(240 132)">
+        {seq(10).map((i) => (
+          <path
+            d={`M-90 ${43 - i * 9} h-48 l-27 28 H-200 M90 ${43 - i * 9} h48 l27 28 H200`}
+            opacity=".5"
+          />
+        ))}
+        <path d="M-64-32h32v-32h64v32h32v64H32v32h-64V32h-32Z" stroke-width="5" />
+        <path d="M-40 0h30M-25-15v30" stroke-width="9" />
+        <circle cx="31" cy="-10" r="7" fill="currentColor" />
+        <circle cx="17" cy="10" r="7" fill="currentColor" />
+      </g>
+    )}
+  </g>
+</svg>
+<style>
+  svg {
+    width: 100%;
+    display: block;
+  }
+</style>
