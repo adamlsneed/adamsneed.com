@@ -1,69 +1,52 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Plate from '../components/Plate.astro';
+const games = [
+  ['Tetris', 'Rotate falling pieces and clear complete lines before the stack reaches the top.'],
+  ['Dig Dug', 'Cut tunnels through the dirt and take on the enemies underground.'],
+  ['Snake', 'Chase food as your snake grows. Leave yourself a way out.'],
+  ['Tron Tanks', 'Steer your tank through the arena and line up a shot.'],
+  ['Tron Light Cycles', 'Leave a wall of light behind you. Box in your opponent without crossing a trail.'],
+];
 ---
-
-<MainLayout
-  title="Arcade"
-  description="Adam’s after-hours projects: a browser game built with Canvas and a terminal arcade written in Go."
->
+<MainLayout title="Arcade" description="Play Tetris in your browser, or connect to Adam’s terminal arcade for Tetris, Dig Dug, Snake, Tron Tanks and Tron Light Cycles.">
   <div class="wrap">
     <header class="intro">
-      <div class="tag">Side projects</div>
-      <h1>
-        After hours<span class="hot">.</span>
-      </h1>
-      <p class="lede">I like seeing how much game I can fit into a browser tab or a plain terminal.</p>
+      <div class="tag">Side projects / Game directory</div>
+      <h1>Arcade<span class="hot">.</span></h1>
+      <p class="lede">One game you can start right here. Five you can play in a terminal.</p>
     </header>
-    <section class="pair">
+    <section class="pair" aria-labelledby="browser">
       <Plate color="#ff9970" slug="arcade" />
       <div class="reading">
-        <h2>Browser arcade</h2>
-        <p>
-          My browser version of Tetris uses JavaScript and Canvas. Choose Classic or Chaos, play with a
-          keyboard or touch controls, and try to beat your best score on this device.
-        </p>
-        <a href="/game/" class="action">
-          Play in browser <span>→</span>
-        </a>
+        <div class="tag">Play in browser</div>
+        <h2 id="browser">Tetris</h2>
+        <p>Choose Classic for a clean board or try Chaos. Play with a keyboard or touch controls; your best score stays on this device.</p>
+        <a class="action" href="/game/">Play Tetris <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section class="pair">
-      <div class="tag">Terminal project</div>
+    <section class="pair" aria-labelledby="ssh">
       <div class="reading">
-        <h2>Over SSH</h2>
-        <p>
-          I also built a terminal arcade in Go, with Snake and Tetris running inside an SSH session.{' '}
-          <a href="https://github.com/charmbracelet/wish">Wish</a> handles the connection and{' '}
-          <a href="https://github.com/charmbracelet/bubbletea">Bubble Tea</a> drives the interface.
-        </p>
-        <p>
-          Raw ANSI escape codes draw the colors. SQLite keeps the leaderboard, and an SSH key fingerprint
-          links a player’s scores across sessions.
-        </p>
-        <p class="command">
-          Original terminal command
-          <br />
-          <code>ssh arcade.adamsneed.com</code>
-        </p>
+        <div class="tag">Play over SSH</div>
+        <h2 id="ssh">Terminal arcade</h2>
+        <p>Open Terminal and run:</p>
+        <pre><code>ssh player@arcade.adamsneed.com</code></pre>
+        <p>If prompted for a password, use <code>test</code>, not a personal password. Pick a player name, then press the number beside the game you want.</p>
       </div>
+      <ol aria-label="SSH games in menu order">
+        {games.map(([name, description], i) => <li><span class="slot" aria-hidden="true">0{i + 1}</span><div><h3>{name}</h3><p>{description}</p></div></li>)}
+      </ol>
     </section>
+    <section class="pair" aria-labelledby="archive"><div class="tag">Archive / Not playable here</div><div class="reading"><h2 id="archive">Root Access</h2><p>Before Tetris, I built a security decision game: approve, deny, investigate or escalate. The challenge was keeping the business moving without giving away the keys. This version is archived.</p></div></section>
   </div>
 </MainLayout>
 <style>
-  .reading a:not(.action) {
-    color: var(--hot);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .command {
-    background: var(--panel);
-    padding: 16px;
-    border-left: 3px solid var(--hot);
-  }
-  code {
-    font: 500 clamp(13px, 3.9vw, 18px) var(--mono);
-    color: var(--paper);
-    overflow-wrap: anywhere;
-  }
+  .reading, ol { min-width: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--hot); background: var(--panel); padding: 1rem; margin: .8rem 0; }
+  code, .slot { font-family: var(--mono); }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 2.4rem 1fr; gap: .5rem; padding: 1rem 0; }
+  h3 { font-size: 1.3rem; font-weight: 700; }
+  li p { margin: .25rem 0 0; color: var(--muted); }
+  .slot { color: var(--hot); padding-top: .22rem; }
 </style>
