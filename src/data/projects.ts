@@ -22,7 +22,13 @@ export const projects = [
       ],
       [
         'What carried forward',
-        'At McDonald’s, I lead the team responsible for PAM engineering and operations. The same ownership question applies to service accounts, cloud workloads and AI agents: who can authorize this identity, and how do we revoke it?',
+        'At McDonald’s, I lead the team responsible for PAM engineering and operations.',
+      ],
+      [
+        'Where PAM goes next',
+        'A deployment pipeline shouldn’t need a production password waiting for it between releases. I’d rather have the pipeline prove which workload it is, get permission to deploy one service, and lose that permission when the release is over. That’s how I think about privileged access for non-human identities (NHIs): start with the job, not the credential.',
+        'AI agents add another question. If I ask an agent to investigate a failed release, I want it to read the logs. That request isn’t permission to roll production back. If a rollback is needed, someone with that authority should approve it, and the record should show who approved it and which identity carried it out.',
+        'I’d judge a PAM program by a simple test: when a team retires a pipeline or an agent, can its owner turn off its access and show what it did while it had it?',
       ],
     ],
   },
