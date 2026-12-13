@@ -18,8 +18,8 @@ const commands: Record<string, [string, string?, string?]> = {
   ],
   '/skills': [
     'PAM, identity governance, credential rotation, PowerShell, Python, cloud IAM, AI agent orchestration and policy enforcement.',
-    'All skills',
-    '/resume/',
+    'See the work behind these skills',
+    '/work/',
   ],
   '/work': ['Browse career case studies, public code and write-ups of private projects.', 'Open project directory', '/work/'],
   '/about': [
