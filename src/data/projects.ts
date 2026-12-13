@@ -64,15 +64,15 @@ export const projects = [
     title: 'Leading at scale',
     color: '#c49bff',
     brief:
-      'From datacenter lead to director: how training and clearer escalation paths changed the way a 30-person team worked.',
-    lead: 'At GCS Technologies I went from running a datacenter to running the business unit. My job changed from fixing individual problems to helping a whole team solve them.',
+      'How we trained a 30-person team at a managed service provider to support enterprise IT departments.',
+    lead: 'I spent seven years in the same role at GCS Technologies, a managed service provider (MSP). Our clients were large companies with IT departments of their own. They brought us in to work alongside their teams when they needed more hands or a specialist’s advice.',
     note: 'GCS Technologies',
     stat: '73 → 86%',
     unit: 'Team utilization after internal training',
     sections: [
       [
-        'Nine years, three perspectives',
-        'As datacenter lead, I knew what an outage looked like from the rack. As technical support manager, I saw it through a queue of tickets. As director of operations, I owned service delivery, the team of 30 and the profit and loss statement.',
+        'The Data Center Team',
+        'We called our group of senior technicians the Data Center Team. It was where GCS brought together its most skilled people. The client’s IT staff knew their systems; we brought specialist experience from our consulting work. We worked through problems together.',
       ],
       [
         'Make good judgment repeatable',
