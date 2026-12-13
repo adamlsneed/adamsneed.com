@@ -1,22 +1,37 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import Projects from '../../components/Projects.astro';
+import catalog from '../../data/catalog.json';
+const groups = [...new Set(catalog.map(p => p.group))];
+const id = (s: string) => s.toLowerCase().replace(/[^a-z]+/g,'-');
 ---
-
-<MainLayout
-  title="Work"
-  description="Three case studies in privileged access, AI agents and operations leadership."
->
-  <div class="wrap">
-    <header class="intro">
-      <div class="tag">Case studies</div>
-      <h1>
-        Selected work<span class="hot">.</span>
-      </h1>
-      <p class="lede">
-        How I decide who gets access, what an agent can do and when a team needs a better process.
-      </p>
+<MainLayout title="Work · Project directory" description="Browse Adam Sneed’s case studies, public code, contributions, prototypes and private-project write-ups.">
+  <div class="wrap library">
+    <header class="intro"><div class="tag">Portfolio / Project directory</div>
+      <h1>Explore the work<span class="hot">.</span></h1>
+      <p class="lede">From governing a privileged account to replaying a poker hand: choose a subject to see what I worked on, how it works, and what you can open.</p>
+      <div class="finder" hidden><label for="lookup">Find a project</label><input id="lookup" type="search" placeholder="Try PowerShell, Omi or poker" aria-describedby="find-tip" /><p id="find-tip">Type a name or topic to see matching pages. Clear the field to browse by subject.</p><p id="matches" role="status"></p><ul id="results"></ul></div>
+      <nav aria-label="Jump to a subject" class="subjects">
+        <a href="#studies">Featured case studies</a>{groups.map(g=><a href={'#'+id(g)}>{g}</a>)}
+      </nav>
     </header>
-    <Projects />
+    <section id="studies"><h2 class="display big">Featured case studies</h2><Projects /></section>
+    {groups.map(g => <section id={id(g)} class="shelf">
+      <div class="shelf-head"><div class="kicker hot">Project notes</div><h2>{g}</h2><a href="#top">Back to subjects ↑</a></div>
+      <ul>{catalog.filter(p=>p.group===g).map(p=><li><a class="entry" data-keywords={p.body} href={`/work/${p.slug}/`}>
+        <span class="kicker">{p.access}</span><h3>{p.title} <span aria-hidden="true">→</span></h3><p>{p.brief}</p>
+      </a></li>)}</ul>
+    </section>)}
   </div>
 </MainLayout>
+<script>
+const box=document.querySelector<HTMLElement>('.finder')!, input=document.querySelector<HTMLInputElement>('#lookup')!, status=document.querySelector('#matches')!, results=document.querySelector('#results')!;
+const items=Array.from(document.querySelectorAll<HTMLAnchorElement>('.projects a,.entry'),a=>({title:a.querySelector('h3')!.textContent!.replace(/[→↗]/g,'').trim(),url:a.href,terms:[a.textContent,a.dataset.keywords,a.closest('.shelf')?.querySelector('h2')?.textContent].join(' ').toLowerCase()}));
+box.hidden=false;
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase(),hits=q?items.filter(i=>q.split(/\s+/).every(t=>i.terms.includes(t))):[];results.replaceChildren();status.textContent=q?(hits.length?`${hits.length} matching ${hits.length===1?'page':'pages'}`:'No matching pages. Try another word, or browse the subjects below.') : '';for(const hit of hits){const li=document.createElement('li'),a=document.createElement('a');a.href=hit.url;a.textContent=hit.title;li.append(a);results.append(li)}});
+</script>
+<style>
+.finder{margin-top:24px;max-width:540px}.finder label{display:block;font-weight:600;margin-bottom:5px}.finder input{width:100%;background:var(--panel);color:var(--paper);border:1px solid #696c80;padding:12px;border-radius:4px;font-size:16px}.finder p{font-size:14px;margin-top:5px}.finder ul{padding-left:20px}.finder :global(li a){color:var(--hot);text-decoration:underline;text-underline-offset:4px}
+
+.subjects{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px;max-width:820px}.subjects a{border:1px solid var(--line);border-radius:4px;padding:10px 13px;font-size:14px}.subjects a:hover,.entry:hover{border-color:var(--hot)}.big{margin-bottom:28px}.shelf{display:grid;grid-template-columns:1fr 2fr;gap:5%;border-top:1px solid var(--line);padding:36px 0 52px;scroll-margin:18px}.shelf h2{font:700 clamp(36px,4vw,60px)/1 var(--headline);text-transform:uppercase;margin:12px 0 16px}.shelf-head a{font-size:14px;text-decoration:underline;text-underline-offset:4px}.shelf ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.entry{height:100%;display:block;padding:19px;border:1px solid var(--line);background:var(--panel);border-radius:4px}.entry .kicker{font-size:10px;color:#86d9ce}.entry h3{line-height:1.25;font-size:21px;margin:8px 0}.entry h3 span{color:var(--hot)}.entry p{font-size:15px}.library{padding-bottom:40px}@media(max-width:850px){.shelf{grid-template-columns:1fr;gap:18px}}@media(max-width:540px){.shelf ul{grid-template-columns:1fr}.subjects a{font-size:13px}}
+</style>

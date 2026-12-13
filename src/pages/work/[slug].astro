@@ -1,0 +1,18 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import catalog from '../../data/catalog.json';
+export function getStaticPaths(){return catalog.map(project=>({params:{slug:project.slug},props:{project}}));}
+const {project:p}=Astro.props;
+const groupId=p.group.toLowerCase().replace(/[^a-z]+/g,'-');
+const others=catalog.filter(q=>q.group===p.group && q.slug!==p.slug);
+---
+<MainLayout title={p.title} description={p.brief} ogType="article">
+ <article class="wrap note">
+  <header class="intro"><a class="kicker hot" href={`/work/#${groupId}`}>← {p.group}</a><h1>{p.title}<span class="hot">.</span></h1><p class="lede">{p.brief}</p></header>
+  <section class="pair"><div><div class="tag">{p.access}</div></div><div class="reading"><h2>Inside the project</h2><p>{p.body}</p>
+   {p.links.length>0 && <div class="actions">{p.links.map(l=><a class="action secondary" href={l.url}>{l.label} ↗</a>)}</div>}
+  </div></section>
+  <nav aria-label="Related projects"><h2>More in {p.group}</h2><ul>{others.map(q=><li><a href={`/work/${q.slug}/`}>{q.title} →</a></li>)}</ul><a class="kicker hot" href="/work/">Browse all work →</a></nav>
+ </article>
+</MainLayout>
+<style>.note h1{font-size:clamp(48px,7.6vw,108px);max-width:20ch;overflow-wrap:anywhere}.note nav{border-top:1px solid var(--line);padding:32px 0 62px}.note nav h2{font-size:23px}.note nav ul{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;padding:14px 0 28px}.note nav li a{text-decoration:underline;text-underline-offset:4px}</style>

@@ -1,0 +1,319 @@
+[
+  {
+    "group": "Identity & integrations",
+    "slug": "api-reference",
+    "title": "Privilege Secure API reference",
+    "brief": "A machine-readable map of an administrative API, alongside the older prose guide.",
+    "body": "When writing an integration, a prose example answers one question; an OpenAPI document lets a tool look up a whole family of requests. The newer reference pairs the specification with tests and a verification report. The earlier guide remains available as a historical reference. Both are unofficial; check the product version before using an example.",
+    "access": "Public source + archive",
+    "links": [
+      {
+        "label": "Source: nps-api-docs",
+        "url": "https://github.com/adamlsneed/nps-api-docs"
+      },
+      {
+        "label": "Archived source",
+        "url": "https://github.com/adamlsneed/OLD_nps-api-documentation"
+      }
+    ]
+  },
+  {
+    "group": "Identity & integrations",
+    "slug": "powershell",
+    "title": "PAM PowerShell module",
+    "brief": "A common command set for privileged-access administration and reporting.",
+    "body": "The module packages API calls as PowerShell commands. A companion guide explains their use, and the reporting toolkit points back to the module. Start with the guide to see how commands are grouped; no account is needed to read the code.",
+    "access": "Public source",
+    "links": [
+      {
+        "label": "View source",
+        "url": "https://github.com/adamlsneed/nps-powershell-module"
+      }
+    ]
+  },
+  {
+    "group": "Identity & integrations",
+    "slug": "reports",
+    "title": "Privileged-access reporting",
+    "brief": "Two ways to review access records: PowerShell reports and a web interface.",
+    "body": "Administrators may want a repeatable script, while reviewers need a page they can read. This toolkit includes report scripts, a web API and a separate interface. Browse the repository to compare the delivery paths without connecting to an identity system.",
+    "access": "Public source",
+    "links": [
+      {
+        "label": "View source",
+        "url": "https://github.com/adamlsneed/nps-pam-reporting-tools"
+      }
+    ]
+  },
+  {
+    "group": "Identity & integrations",
+    "slug": "pam-adapters",
+    "title": "Two interfaces for PAM data",
+    "brief": "Separate Model Context Protocol adapters for an administrative API and a reporting database.",
+    "body": "A question about a database schema does not require the same interface as an administrative request. One adapter presents API operations to an authorized client; the other focuses on exploring schema and producing reports. The implementations are private. No production connection or customer records are part of this study.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Identity & integrations",
+    "slug": "action-templates",
+    "title": "PowerShell action templates",
+    "brief": "A generator for packaging custom privileged-access actions.",
+    "body": "Instead of assembling each action package by hand, the project puts the common structure in a template generator. An action module and samples give an administrator a starting point for an integration. This is a description of the tooling, not a distribution of customer-specific actions.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Identity & integrations",
+    "slug": "pam-lab",
+    "title": "Moat: a privileged-access lab",
+    "brief": "A containerized prototype that separates the management interface from backend services.",
+    "body": "The lab combines a Go workspace, a web interface, database migrations and a Compose configuration. Keeping those pieces in one project makes the service boundaries inspectable. It is a prototype, not a claim of a production PAM deployment.",
+    "access": "Private prototype",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "shellmate",
+    "title": "Shellmate for Mac",
+    "brief": "A supported SwiftUI assistant for macOS, with its retired Electron edition preserved for reference.",
+    "body": "The Electron edition packaged a conversational setup flow as a desktop app. The supported native edition uses Swift and SwiftUI with a separate build and release path. Start with the native repository for the current app; use the Electron repository to compare the design or find historical installers.",
+    "access": "Public source + retired edition",
+    "links": [
+      {
+        "label": "Supported native edition",
+        "url": "https://github.com/adamlsneed/shellmate-macos"
+      },
+      {
+        "label": "Historical Electron edition",
+        "url": "https://github.com/adamlsneed/shellmate"
+      }
+    ]
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "agent-operations",
+    "title": "Coordinating and observing agents",
+    "brief": "ClawOps organizes work; ClawWatch collects and displays runtime status.",
+    "body": "These private projects answer different operator questions. The coordination dashboard describes how agents exchange work. The monitoring project has a collector, a server and a dashboard for inspecting runtime state. Seeing a status indicator is deliberately distinct from assigning a task.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "conduit",
+    "title": "Conduit workflows",
+    "brief": "A command line and visual interface for multi-step agent workflows.",
+    "body": "Conduit separates the definition of a workflow from the interface used to run it. Its integration contract describes how steps fit together. The project includes a command-line implementation; planned multi-node support is not presented as a shipped feature.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "agent-builder",
+    "title": "Conversational agent setup",
+    "brief": "An Electron wizard for configuring agents and teams.",
+    "body": "Setup is itself a workflow: the user describes what they want and the wizard guides the configuration. The implementation has client and server components and a packaged desktop release. This write-up describes the setup tool without exposing a configured team.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "shared-memory",
+    "title": "Shared memory for agent clients",
+    "brief": "A common storage and search interface for more than one agent platform.",
+    "body": "The project separates the client interface from a Convex-backed store. The source includes access controls and a benchmark alongside the client. It illustrates the difference between sharing a retrieval interface and sharing everything an agent can see; no stored records are published.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "ios-actions",
+    "title": "Agent actions on iPhone",
+    "brief": "A native scaffold for bringing assistant actions into Shortcuts, Siri and widgets.",
+    "body": "HTML mockups explore what the interactions could look like; the Xcode targets express them as an app and extensions. They answer different design questions. This is a prototype, not an App Store release.",
+    "access": "Private prototype",
+    "links": []
+  },
+  {
+    "group": "Agents & interfaces",
+    "slug": "antfarm",
+    "title": "Documenting Antfarm’s polling model",
+    "brief": "An upstream documentation contribution, not the creation of Antfarm.",
+    "body": "Antfarm is an upstream project from snarktank. The contribution from this fork proposes a README explanation of its two-phase polling architecture. Open the pull request and choose “Files changed” to read the precise change.",
+    "access": "Upstream contribution",
+    "links": [
+      {
+        "label": "Read the documentation change",
+        "url": "https://github.com/snarktank/antfarm/pull/156"
+      }
+    ]
+  },
+  {
+    "group": "Desktop & everyday tools",
+    "slug": "omi-desktop",
+    "title": "Distributing an Omi desktop fork",
+    "brief": "A customized desktop build and its companion Homebrew update channel.",
+    "body": "Omi is a BasedHardware project. The work here is downstream: maintaining a customized desktop fork and connecting its release assets to a Homebrew cask and update feed. Follow the tap to inspect the packaging, or open the fork to compare it with upstream.",
+    "access": "Fork + packaging",
+    "links": [
+      {
+        "label": "Fork source",
+        "url": "https://github.com/adamlsneed/omi"
+      },
+      {
+        "label": "Source: homebrew-omi",
+        "url": "https://github.com/adamlsneed/homebrew-omi"
+      }
+    ]
+  },
+  {
+    "group": "Desktop & everyday tools",
+    "slug": "notes-time",
+    "title": "KantataSync for Obsidian",
+    "brief": "An Obsidian plugin that connects notes with Kantata time tracking.",
+    "body": "The public plugin packages the integration as an Obsidian release. Its manifest and version map show how the plugin is distributed. A separate private edition explores calendar-to-note workflows; no calendars, time entries or employer configurations are shared. The registry fork contains a proposed plugin entry; this is not a claim that Obsidian accepted or published it.",
+    "access": "Open source · MIT",
+    "links": [
+      {
+        "label": "View source",
+        "url": "https://github.com/adamlsneed/obsidian-kantata-sync"
+      },
+      {
+        "label": "Proposed entry (registry fork)",
+        "url": "https://github.com/adamlsneed/obsidian-releases/tree/add-kantata-sync"
+      }
+    ]
+  },
+  {
+    "group": "Desktop & everyday tools",
+    "slug": "vehicle-interface",
+    "title": "The Whip: reading vehicle telemetry",
+    "brief": "A private dashboard that keeps the owner’s controls alongside a telemetry view.",
+    "body": "The dashboard gives the owner a human-readable view over a collector rather than asking them to interpret raw events. A data view and a control have different consequences: reading historical measurements is not the same as issuing a command. The dashboard, measurements and controls are not linked here.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Desktop & everyday tools",
+    "slug": "audio-diagnostics",
+    "title": "Mapping wireless audio",
+    "brief": "An on-demand analyzer and a signal map for investigating a speaker network.",
+    "body": "The analyzer is a local tool; the map is a static picture of one observation window. Keeping them separate makes it clear whether a reader is looking at a measurement or a live status display. Household device names, network details and observations stay private.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Desktop & everyday tools",
+    "slug": "creative-studio",
+    "title": "MFLUX Studio: a canvas for local image models",
+    "brief": "A prompt-and-canvas interface for generation and editing with MFLUX.",
+    "body": "The custom interface puts Generate and Edit beside the canvas, with speed and precision choices for the model. The interface is the project described here, not the underlying image model. The private studio and image gallery are not public demos.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Systems & operations",
+    "slug": "fleet-operations",
+    "title": "Finding the owner of a failing service",
+    "brief": "A private operations dashboard that connects a status view to the team or host responsible.",
+    "body": "The front page separates items needing attention from host summaries, work and shortcuts. A companion library keeps decision notes separate from current status. The site illustrates the interface pattern without exposing hostnames, work queues or internal documents.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Systems & operations",
+    "slug": "model-operations",
+    "title": "Operating local model services",
+    "brief": "A console for managing models and scheduled work, with a separate routing interface for clients.",
+    "body": "The operator needs a library, service status and scheduling views; an application needs a machine-readable list of models. The console and router give those two audiences different entry points. This write-up describes the interfaces, not access to the services.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Systems & operations",
+    "slug": "portable-setup",
+    "title": "Recovering a personal toolchain",
+    "brief": "Separate provisioning scripts from the backups needed to recover an assistant.",
+    "body": "A setup kit captures and installs development-tool configuration across Macs. Separate recovery projects preserve assistant-specific configuration and validation material. Installation and recovery serve different purposes: an installer alone cannot restore a working history. The backups, settings and recovery locations remain private.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Systems & operations",
+    "slug": "home-interfaces",
+    "title": "Designing a home control surface",
+    "brief": "Organizing common tasks into a dashboard rather than exposing a list of devices.",
+    "body": "The work here is dashboard configuration on top of Home Assistant, not authorship of the platform. Versioned views separate everyday tasks from room, media and energy information. A conversation bridge offers another entry point. No device controls or household views are exposed.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Systems & operations",
+    "slug": "portfolio",
+    "title": "Building this portfolio",
+    "brief": "Static project pages and a printable résumé, with an optional conversational interface.",
+    "body": "The core portfolio is readable without an AI account or JavaScript. Astro renders the project pages ahead of time; a Pages Worker handles the optional assistant. Choose Work to browse by subject, or download the résumé for a copy that travels without the site.",
+    "access": "Public source",
+    "links": [
+      {
+        "label": "View source",
+        "url": "https://github.com/adamlsneed/adamsneed.com"
+      }
+    ]
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "poker-study",
+    "title": "Two ways to study a poker hand",
+    "brief": "GTO Trainer provides solver-backed drills; Poker Solver offers a separate nine-handed practice table with replay.",
+    "body": "GTO Trainer focuses on drilling decisions in full-ring poker. Poker Solver pairs a Rust solver with a coaching interface so a player can revisit the decisions in a hand. These are study tools, not live-money services; there is no public table or account to join.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "park-design",
+    "title": "WaterPark and WaterPark Bloodbath",
+    "brief": "Two experiments in managing a water park: a browser builder and a walk-through perspective.",
+    "body": "The browser project combines 3D construction with management decisions. The separate first-person variant puts the player inside the park to manage attractions. They are distinct builds, not two modes of the same public demo. This page describes both without linking to a private host.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "grindhouse",
+    "title": "Grindhouse",
+    "brief": "A Unity game project that combines skating, first-person action and a career structure.",
+    "body": "The project organizes its game assets, packages and settings in a Unity workspace. The design connects movement and action through a career rather than treating each as a separate mini-game. The source is private; this is a project note, not a playable release.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "hunt",
+    "title": "Hunt",
+    "brief": "A native macOS prototype with procedurally generated terrain and wildlife.",
+    "body": "The design uses terrain, wildlife and sound to establish a hunting environment. The project includes Rust source and a Mac application bundle directory. The implementation is documented here without promising a downloadable or play-tested release.",
+    "access": "Private prototype",
+    "links": []
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "native-cabinet",
+    "title": "A native Mac game cabinet",
+    "brief": "A keyboard-driven block puzzle and platform game in a Swift project.",
+    "body": "The Mac cabinet groups two games behind a native interface. Its Swift package and tests are separate from the portfolio’s browser game. This entry documents the native project rather than offering a browser port.",
+    "access": "Private project · write-up",
+    "links": []
+  },
+  {
+    "group": "Games & simulations",
+    "slug": "dig-experiments",
+    "title": "Two offline browser experiments",
+    "brief": "Dig Quest and a separate digging-game prototype explore small, local browser builds.",
+    "body": "Dig Quest fits in a single HTML file. A separate local experiment takes inspiration from Dig Dug; the original arcade game is not this project. The artifacts are historical prototypes, not hosted releases.",
+    "access": "Prototype archive",
+    "links": []
+  }
+]

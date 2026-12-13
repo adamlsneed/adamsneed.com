@@ -1,0 +1,57 @@
+{
+  "name": "Adam Lacroix Sneed",
+  "headline": "Cybersecurity operations · Identity & privileged access",
+  "summary": "I lead a privileged access management (PAM) team at McDonald’s. My work connects the people who approve access with the engineers who grant it, rotate credentials and support the service. Before moving into identity security, I led technical support and operations at a managed service provider.",
+  "roles": [
+    {
+      "company": "McDonald’s Corporation",
+      "role": "Cybersecurity Operations Manager, IAM/PAM",
+      "dates": "Apr 2026 – Present",
+      "bullets": [
+        "Lead a team within Global Cyber Security supporting identity and access management across the enterprise.",
+        "Work with partner teams on just-in-time access, privileged accounts, service accounts and other non-human identities."
+      ]
+    },
+    {
+      "company": "Netwrix Corporation",
+      "role": "Solutions architecture · Professional Services",
+      "dates": "Through Apr 2026",
+      "bullets": [
+        "Designed and implemented enterprise PAM systems for vaulting credentials, rotating passwords and managing privileged sessions.",
+        "Built onboarding and access workflows with PowerShell, Python and REST APIs. Wrote runbooks and worked with client teams through testing, cutover and handoff.",
+        "Received the Netwrix Hero Award for solution delivery."
+      ]
+    },
+    {
+      "company": "GCS Technologies",
+      "role": "Director of Operations · Technical Support Manager · Data Center Team Lead",
+      "dates": "2012 – 2021",
+      "bullets": [
+        "At this managed service provider, the Data Center Team was a group of senior technicians who consulted alongside large companies’ own IT departments.",
+        "Led a 30-person support team. Developed training for new and experienced technicians and used customer feedback to improve how the team handled escalations."
+      ]
+    },
+    {
+      "company": "Blue Frog LLC",
+      "role": "Technical Consultant",
+      "dates": "2011 – 2012",
+      "bullets": [
+        "Advised small and midsize businesses as a virtual CIO and managed onboarding for new service clients."
+      ]
+    },
+    {
+      "company": "The University of Texas at Austin",
+      "role": "Linux System Administrator",
+      "dates": "2007",
+      "bullets": [
+        "Maintained Red Hat Linux systems and worked with university departments on security and access requirements."
+      ]
+    }
+  ],
+  "education": [
+    "Juris Doctor & Graduate Diploma in Civil Law — Louisiana State University, Paul M. Hebert Law Center",
+    "Bachelor of Arts in Government — The University of Texas at Austin"
+  ],
+  "work": "https://adamsneed.com/work/",
+  "linkedin": "https://www.linkedin.com/in/adam-sneed-8113375/"
+}

@@ -15,7 +15,7 @@
   </header>
   <div class="thread" tabindex="0" role="log" aria-label="Conversation" aria-live="polite">
     <p>
-      Ask about Adam’s career, or type <strong>/help</strong> for local commands.
+      Type a question such as “What did Adam build at Netwrix?” and press Enter or Send. Choose <strong>/work</strong> below to browse projects without asking AI.
     </p>
   </div>
   <div class="tools">
@@ -41,7 +41,7 @@
     />
     <datalist id="commands"></datalist>
     <button aria-label="Send" type="submit">
-      ↑
+      Send
     </button>
   </form>
   <small>
@@ -143,6 +143,9 @@
     border-color: var(--hot);
   }
   form button {
+    width: auto;
+    padding-inline: 12px;
+    font-size: 15px;
     color: var(--bg) !important;
     background: var(--hot) !important;
     border-radius: 4px;

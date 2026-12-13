@@ -7,12 +7,12 @@ const sid = globalThis.crypto?.randomUUID?.();
 const history: { role: string; content: string }[] = [];
 const commands: Record<string, [string, string?, string?]> = {
   '/resume': [
-    'Manager, Global Cyber Security at McDonald’s Corporation. 20+ years in technology, from Unix administration to privileged access management.',
+    'Adam leads a privileged access management team at McDonald’s. His background includes Linux administration, MSP consulting and enterprise identity security.',
     'Full résumé & PDF',
     '/resume/',
   ],
   '/experience': [
-    'McDonald’s: Manager, Global Cyber Security (April 2026–present). Previously Senior Solutions Architect at Netwrix and Director of Operations at GCS Technologies.',
+    'Adam leads an IAM/PAM team at McDonald’s. Previously he designed PAM solutions at Netwrix and led operations at GCS Technologies.',
     'Career timeline',
     '/resume/',
   ],
@@ -21,7 +21,7 @@ const commands: Record<string, [string, string?, string?]> = {
     'All skills',
     '/resume/',
   ],
-  '/work': ['Explore privileged access, AI systems and operations.', 'View case studies', '/work/'],
+  '/work': ['Browse career case studies, public code and write-ups of private projects.', 'Open project directory', '/work/'],
   '/about': [
     'Austin-based security leader, Unix administrator by training and LSU Law graduate.',
     'Read Adam’s story',

@@ -22,7 +22,7 @@ export const projects = [
       ],
       [
         'What carried forward',
-        'At McDonald’s, I lead the team responsible for PAM engineering and operations.',
+        'At McDonald’s, I lead a team within privileged access management.',
       ],
       [
         'Where PAM goes next',
@@ -80,7 +80,7 @@ export const projects = [
       ],
       [
         'See the business result',
-        'Utilization rose from 73% to 86%. We exceeded revenue targets for seven consecutive quarters. That experience shapes how I lead security teams today: the people operating a control need the training and authority to make it work.',
+        'Utilization rose from 73% to 86%. That experience shapes how I lead security teams today: the people operating a control need the training and authority to make it work.',
       ],
     ],
   },
