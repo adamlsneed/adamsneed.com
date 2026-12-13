@@ -47,8 +47,9 @@ Senior Solutions Architect, Privileged Access Management
 - Cross-agent communication protocols, session orchestration, and workflow engines with webhook triggers, template variables, and status-driven state machines
 
 **Previous: GCS Technologies, Austin, TX (2012 – 2021)**
-Director of Operations → Technical Support Manager → Datacenter Team Lead
-- Progressed from datacenter operations to directing a business unit — P&L ownership, strategic initiatives, and a 30-member team
+Director of Operations · Technical Support Manager · Datacenter Team Lead (team name, not a physical facility)
+- GCS was a managed service provider. Its Data Center Team brought specialist consulting expertise to large corporations alongside their internal IT teams. Adam did not run a physical data center. Do not infer a promotion timeline from the titles.
+- Business unit responsibilities included P&L ownership, strategic initiatives, and a 30-member team
 - Exceeded revenue targets for seven consecutive quarters
 - Built training programs that increased team utilization from 73% to 86%
 - Designed customer feedback loops that measurably improved retention
@@ -80,7 +81,7 @@ PAM/EPM Architecture, IAM & Identity Governance, Credential Vaulting & Rotation,
 - GitHub: github.com/adamlsneed
 
 **About Adam (personal philosophy):**
-- 20 years building from the physical layer up — datacenter operations, enterprise networking, security engineering, and now autonomous AI agents
+- Experience spanning Unix administration, enterprise IT consulting, security engineering, and autonomous AI agents
 - Each layer informs the next: infrastructure discipline shapes software design, software discipline shapes agent design
 - Operating principles: Build for production not demos, Security is architecture not a feature, Agents need guardrails, Write it down
 - His JD from LSU Law informs how he designs policies, evaluates regulatory risk, and writes SOW scope with contract-level precision

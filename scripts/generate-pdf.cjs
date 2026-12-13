@@ -307,7 +307,7 @@ const html = `<!DOCTYPE html>
     <span class="role-chip">Datacenter Team Lead</span>
   </div>
   <ul>
-    <li>Progressed from datacenter operations to directing a business unit &mdash; P&amp;L ownership, strategic initiatives, and a 30-member team while exceeding revenue targets for seven consecutive quarters.</li>
+    <li>Led a 30-person managed services team supporting enterprise IT departments. Owned the business unit’s P&amp;L and exceeded revenue targets for seven consecutive quarters.</li>
     <li>Built training programs increasing team utilization from 73% to 86%; designed customer feedback loops that measurably improved retention.</li>
     <li>Led cross-functional security initiatives aligning IAM practices with compliance requirements and business objectives.</li>
   </ul>
